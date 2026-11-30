@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
+import { UrgencyBar } from './components/UrgencyBar'
 import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { iniciarMedicion } from './lib/medicion'
-import { Closing } from './sections/Closing'
 import { Doctor } from './sections/Doctor'
 import { Footer } from './sections/Footer'
 import { ForYou } from './sections/ForYou'
@@ -16,6 +16,7 @@ export default function App() {
 
   return (
     <>
+      <UrgencyBar />
       <Header />
       <main>
         <Hero />
@@ -24,7 +25,6 @@ export default function App() {
         <Program />
         <Includes />
         <Investment />
-        <Closing />
       </main>
       <Footer />
       <WhatsAppFloat />

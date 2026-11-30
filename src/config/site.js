@@ -8,8 +8,6 @@ export const pendientes = {
   tituloDoctora: '',
   // Frase propia de la doctora sobre su enfoque, sin comillas.
   fraseDoctora: '',
-  // Fecha límite de reserva o "Quedan X cupos": solo si es real.
-  urgencia: '',
   // Quién puede asistir y nivel requerido; va como primera línea de "Esto es para ti si…".
   quienPuedeAsistir: '',
 }
@@ -32,11 +30,10 @@ export const legal = {
   terminos: '',
 }
 
-const lugar = pendientes.ciudad ? `${pendientes.ciudad}, México` : 'México'
+// Cinta roja sobre la cabecera. Vacío = no se muestra.
+export const urgencia = '¡Solo 10 cupos disponibles!'
 
-export const cabecera = {
-  etiqueta: 'Masterclass México 2027',
-}
+const lugar = pendientes.ciudad ? `${pendientes.ciudad}, México` : 'México'
 
 export const hero = {
   etiqueta: `15 y 16 de enero · ${lugar}`,
@@ -45,7 +42,7 @@ export const hero = {
   boton: 'Reserva tu cupo',
   subtitulo:
     'En 2 días con la Dra. María Oviedo aprendes y practicas armonización glútea y facial con paciente modelo. Domina las técnicas que te posicionan como el especialista que sí puede cobrar más.',
-  chips: ['15 y 16 de enero de 2027', lugar, 'Cupos limitados'],
+  cinta: ['15 y 16 de enero de 2027', lugar, 'Cupos limitados'],
 }
 
 export const vsl = {
@@ -171,14 +168,6 @@ export const inversion = {
     '**Cómo reservar:** la inscripción se confirma con el pago de la reserva. El saldo se paga a más tardar una semana antes: 8 de enero para glúteos o ambas jornadas, 9 de enero solo facial.',
     'Valores para pagos en efectivo. Pagos con tarjeta: cargo adicional por procesamiento bancario, informado antes de realizar el pago.',
   ],
-}
-
-export const cierre = {
-  titulo: 'Los cupos son limitados, porque la formación es *práctica y personalizada.*',
-  texto:
-    'Cuando se llena la sala, se cierra la inscripción. Asegura el tuyo hoy y empieza a posicionarte como el especialista que sí puede cobrar más.',
-  boton: 'Reserva tu cupo ahora',
-  dudas: '¿Tienes dudas? Escríbenos por WhatsApp.',
 }
 
 export const pie = {

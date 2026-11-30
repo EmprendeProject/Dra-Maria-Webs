@@ -97,7 +97,6 @@ export function Reserva() {
           <a href="/" aria-label="Volver a la masterclass">
             <Glyph name="logo" className="cabecera__logo" />
           </a>
-          <p className="chip">Masterclass México 2027</p>
         </div>
       </header>
       <main className="reserva__cuerpo">

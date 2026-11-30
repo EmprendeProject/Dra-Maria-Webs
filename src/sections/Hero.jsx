@@ -1,3 +1,4 @@
+import { Cinta } from '../components/Cinta'
 import { ReserveButton } from '../components/ReserveButton'
 import { Texto } from '../components/Texto'
 import { VslPlayer } from '../components/VslPlayer'
@@ -14,14 +15,8 @@ export function Hero() {
         <VslPlayer />
         <ReserveButton ubicacion="hero">{hero.boton}</ReserveButton>
         <p className="hero__subtitulo">{hero.subtitulo}</p>
-        <ul className="hero__chips">
-          {hero.chips.map((chip) => (
-            <li className="chip" key={chip}>
-              {chip}
-            </li>
-          ))}
-        </ul>
       </div>
+      <Cinta textos={hero.cinta} />
     </section>
   )
 }
