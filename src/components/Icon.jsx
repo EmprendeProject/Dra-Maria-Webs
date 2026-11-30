@@ -1,7 +1,7 @@
-import { glyphs } from '../assets/glyphs'
+import * as glyphs from '../assets/glyphs'
 
 export function Glyph({ name, label, className, viewBox }) {
-  const { viewBox: vistaCompleta, transform, d } = glyphs[name]
+  const { viewBox: vistaCompleta, d } = glyphs[name]
   return (
     <svg
       viewBox={viewBox ?? vistaCompleta}
@@ -11,7 +11,7 @@ export function Glyph({ name, label, className, viewBox }) {
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
-      <path transform={transform} d={d} />
+      <path d={d} />
     </svg>
   )
 }

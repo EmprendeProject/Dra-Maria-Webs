@@ -12,6 +12,12 @@ export function guardarUtm() {
   }
 }
 
+export function conUtm(enlace) {
+  const url = new URL(enlace, window.location.href)
+  Object.entries(leerUtm()).forEach(([clave, valor]) => url.searchParams.set(clave, valor))
+  return url.href
+}
+
 export function leerUtm() {
   try {
     return JSON.parse(localStorage.getItem(CLAVE)) ?? {}

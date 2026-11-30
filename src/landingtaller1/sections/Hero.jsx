@@ -1,5 +1,5 @@
-import escritorio from '../../assets/img/hero-escritorio.webp'
-import movil from '../../assets/img/hero-movil.webp'
+import { heroEscritorio, heroMovil } from '../../assets/imagenes'
+import { srcset } from '../../lib/srcset'
 import { ReserveButton } from '../components/ReserveButton'
 import { evento } from '../config/site'
 
@@ -7,12 +7,19 @@ export function Hero() {
   return (
     <section className="portada" id="inicio">
       <picture>
-        <source media="(min-width: 700px)" srcSet={escritorio} width="3064" height="1300" />
+        <source
+          media="(min-width: 700px)"
+          type="image/avif"
+          srcSet={srcset(heroEscritorio.avif)}
+          sizes="140vw"
+        />
+        <source media="(min-width: 700px)" srcSet={srcset(heroEscritorio.webp)} sizes="140vw" />
+        <source type="image/avif" srcSet={heroMovil.avif[0][0]} />
         <img
           className="portada__foto"
-          src={movil}
-          width="1080"
-          height="1477"
+          src={heroMovil.webp[0][0]}
+          width={heroMovil.ancho}
+          height={heroMovil.alto}
           alt="Dra. María A. Oviedo frente a un cristal dorado con la bandera de México"
           fetchPriority="high"
         />

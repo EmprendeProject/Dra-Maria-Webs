@@ -1,4 +1,5 @@
-import foto from '../../assets/img/gluteos.webp'
+import { gluteos } from '../../assets/imagenes'
+import { Imagen } from '../../components/Imagen'
 import { Eyebrow } from '../components/Eyebrow'
 import { Icon } from '../components/Icon'
 import { diaUno } from '../config/site'
@@ -7,13 +8,7 @@ export function DayOne() {
   return (
     <section className="dia dia--uno oscuro" id="gluteos">
       <div className="dia__figura">
-        <img
-          src={foto}
-          width="725"
-          height="1280"
-          loading="lazy"
-          alt="Marcaje anatómico sobre la región glútea"
-        />
+        <Imagen foto={gluteos} sizes="(min-width: 860px) 640px, 100vw" alt="Marcaje anatómico sobre la región glútea" />
         <span className="numeral numeral--uno" aria-hidden="true">
           01
         </span>

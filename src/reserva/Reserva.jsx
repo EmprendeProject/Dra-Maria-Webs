@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Glyph } from '../components/Icon'
+import { Logo } from '../components/Logo'
 import { Texto } from '../components/Texto'
 import { preguntas, resultados } from '../config/formulario'
 import { destino } from '../config/site'
@@ -95,7 +95,7 @@ export function Reserva() {
       <header className="cabecera">
         <div className="contenedor cabecera__fila">
           <a href="/" aria-label="Volver a la masterclass">
-            <Glyph name="logo" className="cabecera__logo" />
+            <Logo className="cabecera__logo" />
           </a>
         </div>
       </header>

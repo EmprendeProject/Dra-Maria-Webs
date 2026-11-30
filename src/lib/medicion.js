@@ -4,19 +4,40 @@ import { guardarUtm, leerUtm } from './utm'
 let iniciada = false
 let contenidoVisto = false
 
+function alDesocuparse(tarea) {
+  let hecha = false
+  const correr = () => {
+    if (hecha) return
+    hecha = true
+    tarea()
+  }
+  const esperar = () =>
+    window.requestIdleCallback
+      ? window.requestIdleCallback(correr, { timeout: 2000 })
+      : setTimeout(correr, 600)
+  if (document.readyState === 'complete') esperar()
+  else window.addEventListener('load', esperar, { once: true })
+  for (const evento of ['pointerdown', 'keydown', 'scroll']) {
+    window.addEventListener(evento, correr, { once: true, passive: true })
+  }
+}
+
 function cargarPixel(id, automaticos) {
   if (window.fbq) return
   const fbq = (...args) => (fbq.callMethod ? fbq.callMethod(...args) : fbq.queue.push(args))
   Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] })
   window.fbq = fbq
   window._fbq = fbq
-  const script = document.createElement('script')
-  script.async = true
-  script.src = 'https://connect.facebook.net/en_US/fbevents.js'
-  document.head.append(script)
   // Los eventos automáticos envían a Meta el texto de cada botón pulsado.
   if (!automaticos) fbq('set', 'autoConfig', false, id)
   fbq('init', id)
+  // Los eventos esperan en la cola; el script pesa 200 KB y entra cuando la página ya cargó.
+  alDesocuparse(() => {
+    const script = document.createElement('script')
+    script.async = true
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js'
+    document.head.append(script)
+  })
 }
 
 export function registrar(evento, datos = {}, { propio = false } = {}) {

@@ -1,4 +1,5 @@
-import textura from '../../assets/img/ecografia.webp'
+import { ecografia } from '../../assets/imagenes'
+import { Imagen } from '../../components/Imagen'
 import { Eyebrow } from '../components/Eyebrow'
 import { Icon } from '../components/Icon'
 import { incluye } from '../config/site'
@@ -6,7 +7,7 @@ import { incluye } from '../config/site'
 export function Includes() {
   return (
     <section className="incluye oscuro" id="incluye">
-      <img className="incluye__textura" src={textura} alt="" loading="lazy" />
+      <Imagen className="incluye__textura" foto={ecografia} sizes="100vw" alt="" />
       <div className="contenedor incluye__contenido">
         <Eyebrow centrado />
         <h2 className="titular titular--centrado">

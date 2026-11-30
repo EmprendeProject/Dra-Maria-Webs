@@ -1,12 +1,9 @@
-import facial from '../assets/img/facial.webp'
-import gluteos from '../assets/img/gluteos.webp'
+import { facial, gluteos } from '../assets/imagenes'
+import { Imagen } from '../components/Imagen'
 import { SectionHeading } from '../components/SectionHeading'
 import { programa } from '../config/site'
 
-const fotos = {
-  gluteos: { src: gluteos, width: 725, height: 1280 },
-  facial: { src: facial, width: 1064, height: 1280 },
-}
+const fotos = { gluteos, facial }
 
 function Lista({ titulo, puntos }) {
   return (
@@ -32,10 +29,10 @@ export function Program() {
           {programa.jornadas.map((jornada) => (
             <li className="tarjeta jornada" key={jornada.numero}>
               <div className="jornada__foto" aria-hidden="true">
-                <img
+                <Imagen
                   className={`jornada__imagen jornada__imagen--${jornada.foto}`}
-                  {...fotos[jornada.foto]}
-                  loading="lazy"
+                  foto={fotos[jornada.foto]}
+                  sizes="(min-width: 760px) 400px, 84vw"
                   alt=""
                 />
                 <span className="jornada__numero">{jornada.numero}</span>

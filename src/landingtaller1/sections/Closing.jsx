@@ -1,4 +1,5 @@
-import foto from '../../assets/img/dra.webp'
+import { dra } from '../../assets/imagenes'
+import { Imagen } from '../../components/Imagen'
 import { Eyebrow } from '../components/Eyebrow'
 import { ReserveButton } from '../components/ReserveButton'
 import { cierre, evento } from '../config/site'
@@ -21,13 +22,7 @@ export function Closing() {
         <span className="cierre__numeral" aria-hidden="true">
           15/16
         </span>
-        <img
-          src={foto}
-          width="1102"
-          height="1280"
-          loading="lazy"
-          alt="Dra. María A. Oviedo, médica estética"
-        />
+        <Imagen foto={dra} sizes="(min-width: 700px) 840px, 128vw" alt="Dra. María A. Oviedo, médica estética" />
         <div className="cierre__ficha">
           <p className="cierre__nombre">{cierre.doctora}</p>
           <p className="cierre__cargo">{cierre.cargo}</p>

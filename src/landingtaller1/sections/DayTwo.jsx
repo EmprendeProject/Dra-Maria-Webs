@@ -1,4 +1,5 @@
-import foto from '../../assets/img/facial.webp'
+import { facial } from '../../assets/imagenes'
+import { Imagen } from '../../components/Imagen'
 import { Eyebrow } from '../components/Eyebrow'
 import { Icon } from '../components/Icon'
 import { diaDos } from '../config/site'
@@ -8,13 +9,7 @@ export function DayTwo() {
     <>
       <section className="dia dia--dos claro" id="facial">
         <div className="dia__figura">
-          <img
-            src={foto}
-            width="1064"
-            height="1280"
-            loading="lazy"
-            alt="Perfil de una paciente con piel luminosa"
-          />
+          <Imagen foto={facial} sizes="(min-width: 860px) 760px, 100vw" alt="Perfil de una paciente con piel luminosa" />
           <span className="numeral numeral--dos" aria-hidden="true">
             02
           </span>

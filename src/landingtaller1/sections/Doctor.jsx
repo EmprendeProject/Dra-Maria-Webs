@@ -1,4 +1,5 @@
-import foto from '../../assets/img/dra.webp'
+import { dra } from '../../assets/imagenes'
+import { Imagen } from '../../components/Imagen'
 import { Eyebrow } from '../components/Eyebrow'
 import { Glyph } from '../components/Icon'
 import { doctora } from '../config/site'
@@ -26,14 +27,8 @@ export function Doctor() {
           ))}
         </div>
         <div className="doctora__figura">
-          <Glyph name="logo" viewBox="0 0 450 388" className="doctora__monograma" />
-          <img
-            src={foto}
-            width="1102"
-            height="1280"
-            loading="lazy"
-            alt="Dra. María Auxiliadora Oviedo Otero"
-          />
+          <Glyph name="logo" viewBox="0 0 122.6 105.7" className="doctora__monograma" />
+          <Imagen foto={dra} sizes="(min-width: 860px) 780px, 124vw" alt="Dra. María Auxiliadora Oviedo Otero" />
         </div>
       </div>
     </section>

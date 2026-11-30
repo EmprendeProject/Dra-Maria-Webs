@@ -10,8 +10,8 @@
   --borde: rgb(201 169 138 / 0.2);
   --boton: linear-gradient(110deg, #e3cbb0, #b58f6e);
 
-  --serif: 'Lora Variable', Lora, 'Playfair Display', Georgia, serif;
-  --sans: 'Montserrat Variable', Montserrat, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Titular Landing', Lora, 'Playfair Display', Georgia, serif;
+  --sans: 'Cuerpo Landing', Montserrat, 'Helvetica Neue', Arial, sans-serif;
 
   --margen-izq: max(16px, env(safe-area-inset-left, 0px));
   --margen-der: max(16px, env(safe-area-inset-right, 0px));
@@ -51,6 +51,10 @@ blockquote {
 
 ul {
   list-style: none;
+}
+
+picture {
+  display: contents;
 }
 
 img {

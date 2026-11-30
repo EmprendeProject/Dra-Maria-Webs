@@ -1,0 +1,4 @@
+Fuentes bajo SIL Open Font License 1.1 (https://openfontlicense.org), recortadas a los caracteres y pesos que usa el sitio.
+lora*: Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), Reserved Font Name Lora.
+montserrat: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat).
+old-standard*: Copyright The Old Standard TT Project Authors (Alexey Kryukov).

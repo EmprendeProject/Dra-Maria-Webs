@@ -9,8 +9,8 @@
   --arena: #d9caba;
   --tinta: #0b0a09;
 
-  --serif: 'Old Standard TT', 'Old Standard', 'Bodoni 72', Didot, Georgia, serif;
-  --sans: 'Montserrat Variable', Montserrat, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Titular Taller', 'Old Standard TT', 'Old Standard', 'Bodoni 72', Didot, Georgia, serif;
+  --sans: 'Cuerpo Landing', Montserrat, 'Helvetica Neue', Arial, sans-serif;
 
   --degradado-oro: linear-gradient(100deg, #ffffff 0%, #eee5db 40%, #c4ae95 100%);
   --margen: max(24px, env(safe-area-inset-left, 0px));
@@ -52,6 +52,10 @@ ol {
 ul,
 ol {
   list-style: none;
+}
+
+picture {
+  display: contents;
 }
 
 img {
@@ -1336,7 +1340,7 @@ a {
   margin-top: 24px;
 }
 
-.cierre__escena > img {
+.cierre__escena img {
   width: min(128vw, 840px);
   max-width: none;
   height: auto;

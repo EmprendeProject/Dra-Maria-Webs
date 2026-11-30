@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { Glyph } from '../components/Icon'
 import { ReserveButton } from '../components/ReserveButton'
 
@@ -11,17 +10,8 @@ const enlaces = [
 ]
 
 export function Header() {
-  const [solida, setSolida] = useState(false)
-
-  useEffect(() => {
-    const alDesplazar = () => setSolida(window.scrollY > 40)
-    alDesplazar()
-    window.addEventListener('scroll', alDesplazar, { passive: true })
-    return () => window.removeEventListener('scroll', alDesplazar)
-  }, [])
-
   return (
-    <header className={`barra${solida ? ' barra--solida' : ''}`}>
+    <header className="barra">
       <div className="contenedor barra__fila">
         <a href="#inicio" className="barra__logo">
           <Glyph name="logo" label="Dra. María A. Oviedo, Skin Quality" />

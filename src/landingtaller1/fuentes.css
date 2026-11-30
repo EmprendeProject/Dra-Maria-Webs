@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Titular Taller';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/old-standard.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titular Taller';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/old-standard-cursiva.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titular Taller';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/old-standard-negrita.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cuerpo Landing';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/montserrat.woff2') format('woff2');
+}

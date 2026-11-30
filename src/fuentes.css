@@ -1,0 +1,23 @@
+@font-face {
+  font-family: 'Titular Landing';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./assets/fonts/lora.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Titular Landing';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./assets/fonts/lora-cursiva.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cuerpo Landing';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('./assets/fonts/montserrat.woff2') format('woff2');
+}

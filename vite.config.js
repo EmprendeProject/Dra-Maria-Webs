@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
+import { prerenderizar } from './scripts/prerenderizar.js'
 import reserva from './api/reserva.js'
 
 const paginas = ['landingtaller1', 'reserva']
@@ -19,6 +20,15 @@ function barraFinal() {
   }
 }
 
+// En producción, Preact reemplaza a React (misma API, mucho más liviano).
+const aliasPreact = {
+  'react-dom/server': 'preact-render-to-string',
+  'react-dom/client': 'preact/compat/client',
+  'react-dom': 'preact/compat',
+  'react/jsx-runtime': 'preact/jsx-runtime',
+  react: 'preact/compat',
+}
+
 // En Vercel, api/reserva.js es una función; aquí la sirve el propio Vite.
 function apiLocal(env) {
   Object.assign(process.env, env)
@@ -27,12 +37,13 @@ function apiLocal(env) {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ command, mode }) => ({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
-  plugins: [react(), barraFinal(), apiLocal(loadEnv(mode, process.cwd(), 'PANCAKE_'))],
+  plugins: [react(), barraFinal(), apiLocal(loadEnv(mode, process.cwd(), 'PANCAKE_')), prerenderizar(aliasPreact)],
+  resolve: { alias: command === 'build' ? aliasPreact : {} },
   build: {
     rolldownOptions: {
       input: ['index.html', ...paginas.map((pagina) => `${pagina}/index.html`)],

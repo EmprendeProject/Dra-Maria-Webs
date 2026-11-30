@@ -1,4 +1,3 @@
-import { registrar } from '../../lib/medicion'
 import { enlaceReserva } from '../config/site'
 
 export function ReserveButton({ opcion, className = '' }) {
@@ -8,7 +7,7 @@ export function ReserveButton({ opcion, className = '' }) {
     <a
       className={`boton ${className}`}
       href={href}
-      onClick={() => registrar('ClicReserva', { ubicacion: 'landingtaller1' }, { propio: true })}
+      data-reserva="landingtaller1"
       {...(externo ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
       Reserva tu cupo
