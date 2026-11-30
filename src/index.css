@@ -395,7 +395,7 @@ a {
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .barra__nav {
     display: flex;
   }
@@ -502,6 +502,100 @@ a {
   font-size: clamp(0.9rem, 1.3vw, 1.1rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+/* ---------- la doctora ---------- */
+
+.doctora {
+  overflow: hidden;
+}
+
+.doctora__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 80px;
+}
+
+.doctora__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.35rem;
+  min-width: 0;
+}
+
+.doctora .titular {
+  font-size: clamp(2.35rem, 5vw, 4.7rem);
+  line-height: 0.98;
+}
+
+.doctora .titular__cursiva {
+  font-size: 1.18em;
+}
+
+.doctora__cargo {
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--bronce-texto);
+}
+
+.doctora__parrafo {
+  max-width: 35em;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.doctora__parrafo b {
+  font-weight: 600;
+}
+
+.doctora__figura {
+  position: relative;
+  isolation: isolate;
+  align-self: end;
+  display: flex;
+  justify-content: center;
+}
+
+.doctora__figura img {
+  flex: none;
+  width: min(124vw, 560px);
+  max-width: none;
+  height: auto;
+}
+
+.doctora__monograma {
+  position: absolute;
+  z-index: -1;
+  top: 14%;
+  left: 50%;
+  width: min(100%, 520px);
+  translate: -50% 0;
+  color: rgb(255 255 255 / 0.5);
+}
+
+@media (min-width: 860px) {
+  .doctora__fila {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 48px;
+    padding-top: 104px;
+  }
+
+  .doctora__texto {
+    order: 2;
+    align-self: center;
+    padding-bottom: 104px;
+  }
+
+  .doctora__figura img {
+    width: clamp(560px, 56vw, 780px);
+  }
+
+  .doctora__monograma {
+    width: 100%;
+  }
 }
 
 /* ---------- jornadas ---------- */

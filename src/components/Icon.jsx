@@ -1,10 +1,10 @@
 import { glyphs } from '../assets/glyphs'
 
-export function Glyph({ name, label, className }) {
-  const { viewBox, transform, d } = glyphs[name]
+export function Glyph({ name, label, className, viewBox }) {
+  const { viewBox: vistaCompleta, transform, d } = glyphs[name]
   return (
     <svg
-      viewBox={viewBox}
+      viewBox={viewBox ?? vistaCompleta}
       className={className}
       fill="currentColor"
       role={label ? 'img' : undefined}

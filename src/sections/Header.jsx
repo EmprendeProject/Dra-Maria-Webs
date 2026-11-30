@@ -3,6 +3,7 @@ import { Glyph } from '../components/Icon'
 import { ReserveButton } from '../components/ReserveButton'
 
 const enlaces = [
+  ['#doctora', 'La doctora'],
   ['#gluteos', 'Glúteos'],
   ['#facial', 'Facial'],
   ['#incluye', 'Incluye'],

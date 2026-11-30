@@ -1,5 +1,5 @@
 // Todo el contenido editable de la landing. Los textos vienen del PDF oficial
-// "Masterclass armonización corporal y facial - México".
+// "Masterclass armonización corporal y facial - México"; la biografía, de la clienta.
 
 export const contacto = {
   // Número con código de país y sin signos, p. ej. '5215512345678'.
@@ -12,6 +12,17 @@ export const evento = {
   edicion: 'México 2027',
   fechas: '15 & 16 de enero 2027',
   lugar: 'México',
+}
+
+// Los fragmentos entre ** se muestran en negrita.
+export const doctora = {
+  nombre: 'Dra. María Auxiliadora',
+  apellidos: 'Oviedo Otero',
+  cargo: 'Médica estética',
+  biografia: [
+    'La Dra. María Auxiliadora Oviedo Otero nació en Córdoba, Colombia, y actualmente vive en Bogotá. Estudió Medicina en la **Universidad de La Sabana** y se formó en medicina estética y antienvejecimiento en la **Universidad Complutense de Madrid**. También cuenta con formación en **armonización corporal en Brasil**.',
+    'Ha realizado giras de estudio y ampliado su formación en México, Brasil, Italia y Francia. Además, ha sido **speaker sobre armonización facial** en Chile, España y México. Su enfoque se centra en la **medicina estética regenerativa**, con una visión integral orientada al cuidado de la piel y a realzar la belleza de forma armónica.',
+  ],
 }
 
 export const diaUno = {

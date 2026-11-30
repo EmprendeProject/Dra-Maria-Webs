@@ -1,6 +1,7 @@
 import { Closing } from './sections/Closing'
 import { DayOne } from './sections/DayOne'
 import { DayTwo } from './sections/DayTwo'
+import { Doctor } from './sections/Doctor'
 import { Header } from './sections/Header'
 import { Hero } from './sections/Hero'
 import { Includes } from './sections/Includes'
@@ -12,6 +13,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Doctor />
         <DayOne />
         <DayTwo />
         <Includes />
