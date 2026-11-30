@@ -18,7 +18,7 @@ export const pendientes = {
 export const destino = {
   // Código de país y número, solo dígitos: '5215512345678'.
   whatsapp: '',
-  formulario: '',
+  formulario: '/reserva/',
   mensaje:
     'Hola, quiero reservar mi cupo para la masterclass de armonización en México (15 y 16 de enero).',
 }

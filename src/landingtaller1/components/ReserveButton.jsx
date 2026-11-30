@@ -8,7 +8,7 @@ export function ReserveButton({ opcion, className = '' }) {
     <a
       className={`boton ${className}`}
       href={href}
-      onClick={() => externo && registrar('Lead', { ubicacion: 'landingtaller1' })}
+      onClick={() => registrar('ClicReserva', { ubicacion: 'landingtaller1' }, { propio: true })}
       {...(externo ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
       Reserva tu cupo

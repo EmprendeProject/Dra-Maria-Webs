@@ -4,7 +4,7 @@ import { guardarUtm, leerUtm } from './utm'
 let iniciada = false
 let contenidoVisto = false
 
-function cargarPixel(id) {
+function cargarPixel(id, automaticos) {
   if (window.fbq) return
   const fbq = (...args) => (fbq.callMethod ? fbq.callMethod(...args) : fbq.queue.push(args))
   Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] })
@@ -14,6 +14,8 @@ function cargarPixel(id) {
   script.async = true
   script.src = 'https://connect.facebook.net/en_US/fbevents.js'
   document.head.append(script)
+  // Los eventos automáticos envían a Meta el texto de cada botón pulsado.
+  if (!automaticos) fbq('set', 'autoConfig', false, id)
   fbq('init', id)
 }
 
@@ -28,14 +30,15 @@ export function registrarContenidoVisto(origen) {
   registrar('ViewContent', { origen })
 }
 
-export function iniciarMedicion() {
+export function iniciarMedicion({ contenido = true, automaticos = true } = {}) {
   if (iniciada) return
   iniciada = true
   guardarUtm()
   // Solo en el sitio compilado: las visitas de desarrollo no cuentan en Meta.
   if (!medicion.metaPixelId || !import.meta.env.PROD) return
-  cargarPixel(medicion.metaPixelId)
+  cargarPixel(medicion.metaPixelId, automaticos)
   registrar('PageView')
+  if (!contenido) return
 
   const alDesplazar = () => {
     const visto = window.scrollY + window.innerHeight

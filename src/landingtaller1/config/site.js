@@ -3,7 +3,7 @@
 
 export const contacto = {
   // Número con código de país y sin signos, p. ej. '5215512345678'.
-  // Mientras esté vacío, los botones llevan a la sección de reserva.
+  // Mientras esté vacío, los botones llevan al formulario de reserva.
   whatsapp: '',
 }
 
@@ -137,7 +137,7 @@ export const cierre = {
 }
 
 export function enlaceReserva(opcion) {
-  if (!contacto.whatsapp) return '#reserva'
+  if (!contacto.whatsapp) return '/reserva/?origen=landingtaller1'
   const detalle = opcion ? ` (${opcion.toLowerCase()})` : ''
   const mensaje = `Hola, quiero reservar mi cupo en la ${evento.nombre}, ${evento.edicion}${detalle}.`
   return `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje)}`

@@ -12,7 +12,7 @@ import { Investment } from './sections/Investment'
 import { Program } from './sections/Program'
 
 export default function App() {
-  useEffect(iniciarMedicion, [])
+  useEffect(() => iniciarMedicion(), [])
 
   return (
     <>
