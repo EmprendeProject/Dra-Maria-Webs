@@ -1,144 +1,187 @@
-// Todo el contenido editable de la landing. Los textos vienen del PDF oficial
-// "Masterclass armonización corporal y facial - México"; la biografía, de la clienta.
+// Contenido de la landing principal, según "Brief para desarrollo web –
+// Masterclass México 2027 (Borrador 1)". En los textos, **…** es negrita
+// y *…* es cursiva. Los campos vacíos no se muestran en la página.
 
-export const contacto = {
-  // Número con código de país y sin signos, p. ej. '5215512345678'.
-  // Mientras esté vacío, los botones llevan a la sección de reserva.
+export const pendientes = {
+  ciudad: '',
+  // 'Médica estética' o 'Médica cirujana'.
+  tituloDoctora: '',
+  // Frase propia de la doctora sobre su enfoque, sin comillas.
+  fraseDoctora: '',
+  // Fecha límite de reserva o "Quedan X cupos": solo si es real.
+  urgencia: '',
+  // Quién puede asistir y nivel requerido; va como primera línea de "Esto es para ti si…".
+  quienPuedeAsistir: '',
+}
+
+// Destino único de todos los botones de reserva: el formulario, si hay uno; si no, WhatsApp.
+export const destino = {
+  // Código de país y número, solo dígitos: '5215512345678'.
   whatsapp: '',
+  formulario: '',
+  mensaje:
+    'Hola, quiero reservar mi cupo para la masterclass de armonización en México (15 y 16 de enero).',
 }
 
-export const evento = {
-  nombre: 'Masterclass de Armonización Corporal Plus',
-  edicion: 'México 2027',
-  fechas: '15 & 16 de enero 2027',
-  lugar: 'México',
+export const medicion = {
+  metaPixelId: '1865026934750964',
 }
 
-// Los fragmentos entre ** se muestran en negrita.
+export const legal = {
+  privacidad: '',
+  terminos: '',
+}
+
+const lugar = pendientes.ciudad ? `${pendientes.ciudad}, México` : 'México'
+
+export const cabecera = {
+  etiqueta: 'Masterclass México 2027',
+}
+
+export const hero = {
+  etiqueta: `15 y 16 de enero · ${lugar}`,
+  titulo:
+    'Eleva el valor de tus servicios con la masterclass de *armonización de glúteos y facial.*',
+  boton: 'Reserva tu cupo',
+  subtitulo:
+    'En 2 días con la Dra. María Oviedo aprendes y practicas armonización glútea y facial con paciente modelo. Domina las técnicas que te posicionan como el especialista que sí puede cobrar más.',
+  chips: ['15 y 16 de enero de 2027', lugar, 'Cupos limitados'],
+}
+
+export const vsl = {
+  // Archivo .mp4: ruta en /public ('/vsl.mp4') o URL completa.
+  video: '',
+  // Subtítulos en formato .vtt.
+  subtitulos: '',
+  texto: 'Dra. María Oviedo · 2 min',
+  textoSinVideo: 'Video próximamente',
+}
+
+export const paraTi = {
+  etiqueta: 'Identifícate',
+  titulo: 'Esto es para ti *si…*',
+  razones: [
+    '**Sientes que tu formación vale más** de lo que hoy cobras por tus servicios.',
+    '**Compites por precio** y quieres que tus pacientes perciban la diferencia.',
+    '**Ya haces armonización**, pero quieres dominar glúteos y facial con más criterio y seguridad.',
+    'Has tomado cursos donde **solo mirabas** y quieres aplicar con paciente modelo, bajo supervisión.',
+    'Quieres **incorporar nuevos servicios** a tu consulta y hacerlo con respaldo.',
+    'Buscas **conectar con colegas** que, como tú, quieren subir de nivel.',
+  ],
+  cierre: 'Si te identificaste con al menos uno, esta masterclass es para ti.',
+}
+
 export const doctora = {
-  nombre: 'Dra. María Auxiliadora',
-  apellidos: 'Oviedo Otero',
-  cargo: 'Médica estética',
-  biografia: [
-    'La Dra. María Auxiliadora Oviedo Otero nació en Córdoba, Colombia, y actualmente vive en Bogotá. Estudió Medicina en la **Universidad de La Sabana** y se formó en medicina estética y antienvejecimiento en la **Universidad Complutense de Madrid**. También cuenta con formación en **armonización corporal en Brasil**.',
-    'Ha realizado giras de estudio y ampliado su formación en México, Brasil, Italia y Francia. Además, ha sido **speaker sobre armonización facial** en Chile, España y México. Su enfoque se centra en la **medicina estética regenerativa**, con una visión integral orientada al cuidado de la piel y a realzar la belleza de forma armónica.',
+  etiqueta: 'Conoce a tu instructora',
+  nombre: 'Dra. María A. Oviedo',
+  especialidad: [pendientes.tituloDoctora, 'Armonización facial y corporal']
+    .filter(Boolean)
+    .join(' · '),
+  presentacion:
+    'Dirige su clínica en **Bogotá, Colombia**, donde atiende pacientes con armonización facial, calidad de piel y armonización corporal.',
+  trayectoria: [
+    'Estudió Medicina en la **Universidad de La Sabana** y se formó en medicina estética y antienvejecimiento en la **Universidad Complutense de Madrid**.',
+    'Cuenta con formación en **armonización corporal en Brasil** y ha realizado giras de estudio en México, Brasil, Italia y Francia.',
+    'Ha sido **speaker sobre armonización facial** en Chile, España y México.',
+    'Dirigió la masterclass de Cartagena junto al Dr. Jorge Vives.',
   ],
+  enfoque:
+    'Su enfoque se centra en la medicina estética regenerativa, con una visión integral orientada al cuidado de la piel y a realzar la belleza de forma armónica.',
 }
 
-export const diaUno = {
-  fecha: '15 de enero',
-  descripcion:
-    'Formación teórico-práctica en armonización corporal, anatomía, calidad de la piel y práctica con pacientes modelo.',
-  horario: '8:30 a.m. — 6:00 p.m.',
-  temas: [
-    { icono: 'gluteo', titulo: 'Fundamentos anatómicos', texto: 'de la región glútea.' },
-    { icono: 'jeringa', titulo: 'Ácido hialurónico y bioestimulación', texto: 'Fundamentos y aplicaciones.' },
-    { icono: 'rostro', titulo: 'Planificación anatómica', texto: 'Y técnicas de planificación.' },
-    { icono: 'envivo', titulo: 'Demostración de la técnica en vivo', texto: 'con paciente.' },
-    { icono: 'piel', titulo: 'Calidad de piel', texto: 'Fundamentos teóricos y planificación del tratamiento.' },
-    { icono: 'persona', titulo: 'Práctica con paciente modelo', texto: 'bajo supervisión.' },
+export const programa = {
+  etiqueta: 'El programa',
+  titulo: 'Dos jornadas. *Una técnica que dominas.*',
+  jornadas: [
+    {
+      numero: '01',
+      fecha: 'Día 1 · 15 de enero',
+      nombre: 'Armonización de glúteos',
+      foto: 'gluteos',
+      fundamentos: [
+        'Anatomía de la región glútea',
+        'Calidad de piel: fundamentos y planificación',
+        'Ácido hialurónico y bioestimulación',
+        'Planificación anatómica y técnicas',
+      ],
+      practica: [
+        'Demostración de la técnica en vivo con paciente',
+        'Práctica con paciente modelo bajo supervisión',
+      ],
+    },
+    {
+      numero: '02',
+      fecha: 'Día 2 · 16 de enero',
+      nombre: 'Armonización facial avanzada',
+      foto: 'facial',
+      fundamentos: [
+        'Anatomía facial avanzada: estructuras vasculares, musculares y planos',
+        'Medicina estética y antienvejecimiento facial',
+        'Planificación del rejuvenecimiento integral',
+      ],
+      practica: [
+        'Valoración facial y diseño del plan de tratamiento',
+        'Demostración en vivo con ácido hialurónico y bioestimuladores',
+        'Práctica con paciente modelo y análisis del caso clínico',
+      ],
+    },
   ],
-}
-
-export const diaDos = {
-  fecha: '16 de enero',
-  descripcion:
-    'Ácido hialurónico, bioestimuladores y anatomía facial avanzada y técnicas de armonización.',
-  teoria: [
-    {
-      icono: 'rostro2',
-      titulo: 'Anatomía facial avanzada',
-      texto: 'Estructuras vasculares, musculares, compartimentos grasos y planos anatómicos.',
-    },
-    {
-      icono: 'molecula',
-      titulo: 'Medicina estética y antienvejecimiento facial',
-      texto: 'Fundamentos y abordaje facial.',
-    },
-    {
-      icono: 'ondas',
-      titulo: 'Proceso de envejecimiento facial',
-      texto: 'Planificación del rejuvenecimiento integral.',
-    },
-  ],
-  practica: [
-    { fuerte: 'Valoración facial', texto: 'integral y diseño del tratamiento.' },
-    {
-      fuerte: 'Demostración en vivo',
-      texto: 'de técnicas de armonización facial con ácido hialurónico y bioestimuladores.',
-    },
-    { fuerte: 'Identificación de planos anatómicos', texto: 'y zonas de riesgo facial.' },
-    { fuerte: 'Práctica con paciente', texto: 'modelo bajo supervisión médica.' },
-    { fuerte: 'Análisis del caso clínico', texto: 'y evaluación de resultados.' },
-  ],
+  horario: 'Horario de cada jornada: 8:30 a. m. a 6:00 p. m.',
 }
 
 export const incluye = {
-  descripcion:
-    'Una experiencia académica que integra formación, práctica clínica y planificación anatómica especializada.',
-  principales: [
+  etiqueta: 'Todo resuelto',
+  titulo: 'Cada jornada *incluye*',
+  tarjetas: [
     { icono: 'libro', texto: 'Formación teórica especializada' },
     { icono: 'envivo', texto: 'Demostraciones clínicas en vivo' },
     { icono: 'mano', texto: 'Entrenamiento práctico supervisado' },
-    { icono: 'persona', texto: 'Paciente modelo para la realización de la técnica' },
+    { icono: 'persona', texto: 'Paciente modelo para la técnica' },
     { icono: 'rostro', texto: 'Evaluación y planificación anatómica' },
     { icono: 'jeringa', texto: 'Insumos para la práctica clínica' },
-  ],
-  ademas: [
     { icono: 'certificado', texto: 'Certificado de participación' },
     { icono: 'cubiertos', texto: 'Almuerzo e hidratación' },
   ],
 }
 
 export const inversion = {
-  descripcion: 'Selecciona la experiencia de formación que deseas realizar.',
-  opciones: [
+  etiqueta: 'Inversión',
+  titulo: 'Elige tu *experiencia*',
+  planes: [
     {
       nombre: 'Una jornada',
       fechas: '15 o 16 de enero',
       precio: '$2.500',
-      texto: 'Armonización de glúteos o armonización facial avanzada.',
+      descripcion: 'Armonización de glúteos o armonización facial avanzada',
+      reserva: '$750 USD',
     },
     {
-      nombre: 'Jornada completa',
-      fechas: '15 + 16 de enero',
+      insignia: 'Experiencia completa',
+      nombre: 'Dos jornadas',
+      fechas: '15 y 16 de enero',
       precio: '$5.000',
-      texto: 'Dos jornadas de formación.',
+      descripcion: 'Glúteos y facial avanzada, para dominar las dos técnicas',
+      reserva: '$1.500 USD',
     },
   ],
-  condiciones:
-    'Valores para pago en efectivo. Para pagos con tarjeta, el participante asumirá el cargo adicional por procesamiento bancario, informado antes de realizar el pago.',
-}
-
-export const reserva = {
-  // POR CONFIRMAR: el texto del PDF dice 50%, pero el titular y los montos
-  // ($750 de $2.500 y $1.500 de $5.000) corresponden al 30%.
-  porcentaje: '30',
-  opciones: [
-    { nombre: 'Una jornada', monto: '$750' },
-    { nombre: 'Ambas jornadas', monto: '$1.500' },
-  ],
-  saldo: 'Deberá pagarse a más tardar una semana antes del inicio.',
-  // POR CONFIRMAR: el PDF dice noviembre, pero una semana antes
-  // del 15 y 16 de enero son el 8 y el 9 de enero.
-  fechasLimite: [
-    { fecha: '08 de enero', texto: 'Armonización de glúteos o ambas jornadas.' },
-    { fecha: '09 de enero', texto: 'Únicamente armonización facial.' },
+  textoReserva: 'Reserva tu cupo con',
+  boton: 'Reserva tu cupo',
+  // POR CONFIRMAR: fechas del saldo (el brief propone 8 y 9 de enero).
+  condiciones: [
+    '**Cómo reservar:** la inscripción se confirma con el pago de la reserva. El saldo se paga a más tardar una semana antes: 8 de enero para glúteos o ambas jornadas, 9 de enero solo facial.',
+    'Valores para pagos en efectivo. Pagos con tarjeta: cargo adicional por procesamiento bancario, informado antes de realizar el pago.',
   ],
 }
 
 export const cierre = {
+  titulo: 'Los cupos son limitados, porque la formación es *práctica y personalizada.*',
   texto:
-    'Una experiencia académica que integra conocimiento anatómico, criterio médico, y práctica clínica para',
-  fuerte: 'perfeccionar las técnicas de armonización de glúteos y facial.',
-  doctora: 'Dra. María A. Oviedo',
-  cargo: 'Médica estética',
-  especialidades: 'Armonización glútea\u00a0• Armonización facial',
+    'Cuando se llena la sala, se cierra la inscripción. Asegura el tuyo hoy y empieza a posicionarte como el especialista que sí puede cobrar más.',
+  boton: 'Reserva tu cupo ahora',
+  dudas: '¿Tienes dudas? Escríbenos por WhatsApp.',
 }
 
-export function enlaceReserva(opcion) {
-  if (!contacto.whatsapp) return '#reserva'
-  const detalle = opcion ? ` (${opcion.toLowerCase()})` : ''
-  const mensaje = `Hola, quiero reservar mi cupo en la ${evento.nombre}, ${evento.edicion}${detalle}.`
-  return `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje)}`
+export const pie = {
+  marca: 'Dra. María A. Oviedo · Skin Quality',
+  edicion: 'Masterclass México 2027',
 }

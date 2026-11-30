@@ -1,15 +1,15 @@
-import { enlaceReserva } from '../config/site'
+import { registrar } from '../lib/medicion'
+import { enlaceReserva, hayDestino } from '../lib/reserva'
 
-export function ReserveButton({ opcion, className = '' }) {
-  const href = enlaceReserva(opcion)
-  const externo = href.startsWith('http')
+export function ReserveButton({ children, ubicacion, alternativa, variante = 'lleno' }) {
   return (
     <a
-      className={`boton ${className}`}
-      href={href}
-      {...(externo ? { target: '_blank', rel: 'noreferrer' } : {})}
+      className={`boton boton--${variante}`}
+      href={enlaceReserva(alternativa)}
+      onClick={() => hayDestino && registrar('Lead', { ubicacion })}
+      {...(hayDestino ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
-      Reserva tu cupo
+      {children}
     </a>
   )
 }

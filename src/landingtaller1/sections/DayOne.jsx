@@ -1,4 +1,4 @@
-import foto from '../assets/img/gluteos.webp'
+import foto from '../../assets/img/gluteos.webp'
 import { Eyebrow } from '../components/Eyebrow'
 import { Icon } from '../components/Icon'
 import { diaUno } from '../config/site'

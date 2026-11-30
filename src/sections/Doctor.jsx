@@ -1,39 +1,37 @@
 import foto from '../assets/img/dra.webp'
-import { Eyebrow } from '../components/Eyebrow'
 import { Glyph } from '../components/Icon'
-import { doctora } from '../config/site'
-
-function conNegritas(texto) {
-  return texto.split('**').map((tramo, i) => (i % 2 ? <b key={tramo}>{tramo}</b> : tramo))
-}
+import { Texto } from '../components/Texto'
+import { doctora, pendientes } from '../config/site'
 
 export function Doctor() {
   return (
-    <section className="doctora claro" id="doctora">
-      <div className="contenedor doctora__fila">
-        <div className="doctora__texto">
-          <Eyebrow />
-          <h2 className="titular">
-            {doctora.nombre}
-            <i className="titular__cursiva">{doctora.apellidos}</i>
-          </h2>
-          <p className="doctora__cargo">{doctora.cargo}</p>
-          <hr className="filete" />
-          {doctora.biografia.map((parrafo) => (
-            <p className="doctora__parrafo" key={parrafo}>
-              {conNegritas(parrafo)}
-            </p>
-          ))}
-        </div>
-        <div className="doctora__figura">
+    <section className="seccion" id="doctora">
+      <div className="contenedor doctora">
+        <div className="doctora__foto">
           <Glyph name="logo" viewBox="0 0 450 388" className="doctora__monograma" />
-          <img
-            src={foto}
-            width="1102"
-            height="1280"
-            loading="lazy"
-            alt="Dra. María Auxiliadora Oviedo Otero"
-          />
+          <img src={foto} width="1102" height="1280" loading="lazy" alt={doctora.nombre} />
+        </div>
+        <div className="doctora__texto">
+          <p className="etiqueta">{doctora.etiqueta}</p>
+          <h2 className="titular">{doctora.nombre}</h2>
+          <p className="doctora__especialidad">{doctora.especialidad}</p>
+          <p className="doctora__presentacion">
+            <Texto>{doctora.presentacion}</Texto>
+          </p>
+          <ul className="guiones guiones--lineas">
+            {doctora.trayectoria.map((dato) => (
+              <li key={dato}>
+                <span>
+                  <Texto>{dato}</Texto>
+                </span>
+              </li>
+            ))}
+          </ul>
+          {pendientes.fraseDoctora ? (
+            <blockquote className="doctora__frase">“{pendientes.fraseDoctora}”</blockquote>
+          ) : (
+            <p className="doctora__frase">{doctora.enfoque}</p>
+          )}
         </div>
       </div>
     </section>

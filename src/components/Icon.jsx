@@ -16,9 +16,9 @@ export function Glyph({ name, label, className, viewBox }) {
   )
 }
 
-export function Icon({ name, variant = 'linea' }) {
+export function Icon({ name }) {
   return (
-    <span className={`icono icono--${variant}`}>
+    <span className="icono">
       <Glyph name={name} className={`icono__trazo icono__trazo--${name}`} />
     </span>
   )

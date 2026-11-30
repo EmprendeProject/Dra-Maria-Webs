@@ -1,4 +1,4 @@
-import foto from '../assets/img/facial.webp'
+import foto from '../../assets/img/facial.webp'
 import { Eyebrow } from '../components/Eyebrow'
 import { Icon } from '../components/Icon'
 import { diaDos } from '../config/site'

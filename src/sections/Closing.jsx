@@ -1,43 +1,27 @@
-import foto from '../assets/img/dra.webp'
-import { Eyebrow } from '../components/Eyebrow'
 import { ReserveButton } from '../components/ReserveButton'
-import { cierre, evento } from '../config/site'
+import { Texto } from '../components/Texto'
+import { cierre, destino, pendientes } from '../config/site'
 
 export function Closing() {
   return (
-    <section className="cierre oscuro" id="cupos">
-      <div className="contenedor cierre__intro">
-        <Eyebrow centrado />
-        <h2 className="titular titular--centrado">
-          Cupos
-          <i className="titular__cursiva degradado">limitados</i>
+    <section className="cierre" id="reserva">
+      <div className="contenedor cierre__contenido">
+        {pendientes.urgencia && <p className="chip chip--urgencia">{pendientes.urgencia}</p>}
+        <h2 className="titular titular--cierre">
+          <Texto>{cierre.titulo}</Texto>
         </h2>
-        <hr className="filete" />
-        <p className="entrada">
-          {cierre.texto} <b>{cierre.fuerte}</b>
-        </p>
-      </div>
-      <div className="cierre__escena">
-        <span className="cierre__numeral" aria-hidden="true">
-          15/16
-        </span>
-        <img
-          src={foto}
-          width="1102"
-          height="1280"
-          loading="lazy"
-          alt="Dra. María A. Oviedo, médica estética"
-        />
-        <div className="cierre__ficha">
-          <p className="cierre__nombre">{cierre.doctora}</p>
-          <p className="cierre__cargo">{cierre.cargo}</p>
-          <p className="cierre__fecha">{evento.fechas}</p>
-          <p className="cierre__lugar">{evento.lugar}</p>
-          <p className="cierre__esp">{cierre.especialidades}</p>
-          <div className="cierre__cta">
-            <ReserveButton />
-          </div>
-        </div>
+        <p className="cierre__texto">{cierre.texto}</p>
+        <ReserveButton ubicacion="cierre">{cierre.boton}</ReserveButton>
+        {destino.whatsapp && (
+          <a
+            className="cierre__dudas"
+            href={`https://wa.me/${destino.whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {cierre.dudas}
+          </a>
+        )}
       </div>
     </section>
   )
