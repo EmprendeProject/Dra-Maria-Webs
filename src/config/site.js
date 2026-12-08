@@ -46,10 +46,23 @@ export const hero = {
 }
 
 export const vsl = {
-  // Archivo .mp4: ruta en /public ('/vsl.mp4') o URL completa.
-  video: '',
-  // Subtítulos en formato .vtt.
-  subtitulos: '',
+  // Videos en Bunny. Se usa el que corresponde a la pantalla; si no carga, el siguiente
+  // (computadora → celular → original). Todos vacíos = "Video próximamente".
+  video: {
+    // 720p, ~30 MB: celulares y pantallas pequeñas.
+    movil: 'https://videos-vsl.b-cdn.net/vsl-720.mp4',
+    // 1080p, ~58 MB: pantallas grandes o de alta resolución.
+    escritorio: 'https://videos-vsl.b-cdn.net/vsl-1080.mp4',
+    // Archivo original (291 MB): solo como respaldo.
+    original: 'https://videos-vsl.b-cdn.net/IMG_3086.MP4',
+  },
+  // Barra de progreso: 1 = avance real; más alto = corre más al principio y frena al final.
+  aceleracionBarra: 1.6,
+  // Segundo en que la doctora dice "toca el botón de aquí abajo": el botón se ilumina.
+  resaltarBotonEn: 134.5,
+  aviso: { titulo: 'Tu video ya comenzó', accion: 'Toca para escuchar' },
+  pausa: 'Continuar viendo',
+  final: { boton: 'Reserva tu cupo', repetir: 'Ver de nuevo' },
   texto: 'Dra. María Oviedo · 2 min',
   textoSinVideo: 'Video próximamente',
 }

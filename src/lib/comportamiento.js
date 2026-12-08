@@ -1,6 +1,6 @@
 import { iniciarMedicion, registrar } from './medicion'
 import { conUtm } from './utm'
-import { reproducirVsl } from './vsl'
+import { alPulsarVsl, prepararVsl } from './vsl'
 
 function alPulsar({ target }) {
   const reserva = target.closest('[data-reserva]')
@@ -9,11 +9,12 @@ function alPulsar({ target }) {
     if (reserva.hostname !== 'wa.me') reserva.href = conUtm(reserva.href)
   }
   if (target.closest('[data-whatsapp]')) registrar('ClicWhatsApp', {}, { propio: true })
-  if (target.closest('.vsl__portada')) reproducirVsl(target.closest('.vsl'))
+  if (target.closest('.vsl')) alPulsarVsl(target)
 }
 
 // Las landings llegan ya pintadas en el HTML; aquí solo se conecta lo interactivo.
 export function iniciarPagina() {
   iniciarMedicion()
   document.addEventListener('click', alPulsar)
+  prepararVsl()
 }

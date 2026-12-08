@@ -1,42 +1,205 @@
 import { registrar, registrarContenidoVisto } from './medicion'
 
 const HITOS = [25, 50, 75, 100]
+const reproductores = new WeakMap()
 
-// play() va dentro del clic: iOS no permite iniciar con sonido fuera del gesto.
-export function reproducirVsl(contenedor) {
+const ahorroDatos = () => Boolean(navigator.connection?.saveData)
+
+// Primero la versión que corresponde a la pantalla; las demás son respaldo si una no carga.
+function elegirFuentes(contenedor) {
+  const { movil, escritorio, original } = contenedor.dataset
+  const pixeles = contenedor.clientWidth * (window.devicePixelRatio || 1)
+  const grande = pixeles > 1400 && !ahorroDatos()
+  return [...new Set([grande && escritorio, movil, escritorio, original].filter(Boolean))]
+}
+
+function crearReproductor(contenedor) {
+  const fuentes = elegirFuentes(contenedor)
   const video = document.createElement('video')
-  Object.assign(video, {
-    className: 'vsl__video',
-    src: contenedor.dataset.video,
-    controls: true,
-    playsInline: true,
+  video.className = 'vsl__video'
+  video.playsInline = true
+  video.preload = 'auto'
+
+  const r = {
+    contenedor,
+    video,
+    fuentes,
+    indice: 0,
+    // conSonido: la persona ya tocó el video. activo: debería estar sonando o en vista previa.
+    conSonido: false,
+    activo: false,
+    hitos: new Set(HITOS),
+    resaltado: false,
+    curva: Number(contenedor.dataset.aceleracion) || 1,
+    resaltarEn: Number(contenedor.dataset.resaltarEn) || 0,
+    barra: contenedor.querySelector('.vsl__barra span'),
+    capa: contenedor.querySelector('.vsl__capa'),
+    cuadro: 0,
+  }
+  reproductores.set(contenedor, r)
+
+  video.addEventListener('error', () => probarSiguiente(r))
+  video.addEventListener('playing', () => {
+    if (r.conSonido) cambiarEstado(r, 'reproduciendo')
+    else if (contenedor.dataset.estado === 'portada') cambiarEstado(r, 'previa')
   })
-  if (contenedor.dataset.subtitulos) {
-    const pista = document.createElement('track')
-    Object.assign(pista, {
-      kind: 'captions',
-      src: contenedor.dataset.subtitulos,
-      srclang: 'es',
-      label: 'Español',
-      default: true,
-    })
-    video.append(pista)
-  }
+  video.addEventListener('pause', () => {
+    if (r.conSonido && !video.ended) cambiarEstado(r, 'pausa')
+  })
+  video.addEventListener('ended', () => {
+    if (!r.conSonido) return
+    r.activo = false
+    cambiarEstado(r, 'final')
+    medirAvance(r)
+  })
+  video.addEventListener('timeupdate', () => medirAvance(r))
 
-  const pendientes = new Set(HITOS)
-  const alAvanzar = () => {
-    if (!video.duration) return
-    const porcentaje = video.ended ? 100 : (video.currentTime / video.duration) * 100
-    for (const hito of pendientes) {
-      if (porcentaje < hito) continue
-      pendientes.delete(hito)
-      registrar('VSLProgreso', { porcentaje: hito }, { propio: true })
-      if (hito === 50) registrarContenidoVisto('vsl')
-    }
-  }
-  video.addEventListener('timeupdate', alAvanzar)
-  video.addEventListener('ended', alAvanzar)
+  video.src = fuentes[0]
+  contenedor.prepend(video)
+  return r
+}
 
-  contenedor.replaceChildren(video)
-  video.play().catch(() => {})
+function reproducir(r) {
+  r.activo = true
+  r.video.play().catch(() => {
+    // Sin permiso para sonar (fuera de un gesto en iOS): queda en pausa para tocar de nuevo.
+    if (r.conSonido && r.video.paused && !r.video.error) cambiarEstado(r, 'pausa')
+  })
+}
+
+// Si una versión no carga (por ejemplo, todavía no se subió), se usa la siguiente.
+function probarSiguiente(r) {
+  if (r.indice >= r.fuentes.length - 1) {
+    cancelAnimationFrame(r.cuadro)
+    r.video.remove()
+    reproductores.delete(r.contenedor)
+    r.contenedor.dataset.estado = 'error'
+    return
+  }
+  const { currentTime } = r.video
+  r.indice += 1
+  r.video.src = r.fuentes[r.indice]
+  if (r.conSonido && currentTime) r.video.currentTime = currentTime
+  if (r.activo) reproducir(r)
+}
+
+const ETIQUETAS = {
+  previa: 'Activar el sonido del video',
+  reproduciendo: 'Pausar el video',
+  pausa: 'Continuar el video',
+}
+
+function cambiarEstado(r, estado) {
+  r.contenedor.dataset.estado = estado
+  if (ETIQUETAS[estado]) r.capa.setAttribute('aria-label', ETIQUETAS[estado])
+  cancelAnimationFrame(r.cuadro)
+  if (estado === 'reproduciendo') animarBarra(r)
+  else pintarBarra(r)
+}
+
+// La barra no muestra el tiempo real: avanza rápido al principio y frena al final.
+function pintarBarra(r) {
+  const { duration, currentTime, ended } = r.video
+  const real = ended ? 1 : duration ? Math.min(currentTime / duration, 1) : 0
+  const visible = r.conSonido ? 1 - (1 - real) ** r.curva : 0
+  r.barra.style.clipPath = `inset(0 ${((1 - visible) * 100).toFixed(2)}% 0 0 round 99px)`
+}
+
+function animarBarra(r) {
+  pintarBarra(r)
+  r.cuadro = requestAnimationFrame(() => animarBarra(r))
+}
+
+// Solo cuenta lo que se ve con sonido; la vista previa silenciada no suma.
+function medirAvance(r) {
+  const { video } = r
+  if (!r.conSonido || !video.duration) return
+  if (!r.resaltado && r.resaltarEn && video.currentTime >= r.resaltarEn) {
+    r.resaltado = true
+    const boton = r.contenedor.nextElementSibling
+    if (boton?.matches('[data-reserva]')) boton.classList.add('boton--resaltado')
+  }
+  const porcentaje = video.ended ? 100 : (video.currentTime / video.duration) * 100
+  for (const hito of r.hitos) {
+    if (porcentaje < hito) continue
+    r.hitos.delete(hito)
+    registrar('VSLProgreso', { porcentaje: hito }, { propio: true })
+    if (hito === 50) registrarContenidoVisto('vsl')
+  }
+}
+
+// Desde el inicio y con sonido. play() va dentro del toque: iOS no deja sonar fuera de un gesto.
+function empezarConSonido(r) {
+  const primeraVez = !r.conSonido
+  r.conSonido = true
+  r.video.loop = false
+  r.video.muted = false
+  r.video.currentTime = 0
+  reproducir(r)
+  cambiarEstado(r, 'reproduciendo')
+  if (primeraVez) registrar('VSLSonido', {}, { propio: true })
+}
+
+export function alPulsarVsl(target) {
+  const contenedor = target.closest('.vsl')
+  if (!contenedor || target.closest('[data-reserva]')) return
+  const enPortada = Boolean(target.closest('.vsl__portada'))
+  const r = reproductores.get(contenedor) ?? (enPortada ? crearReproductor(contenedor) : null)
+  if (!r) return
+  const { estado } = contenedor.dataset
+
+  if (enPortada || estado === 'previa' || target.closest('.vsl__repetir')) {
+    empezarConSonido(r)
+  } else if (estado === 'reproduciendo') {
+    r.activo = false
+    r.video.pause()
+  } else if (estado === 'pausa') {
+    reproducir(r)
+    cambiarEstado(r, 'reproduciendo')
+  }
+}
+
+// Vista previa sin sonido: empieza cuando la página ya cargó y el video está a la vista,
+// y se detiene al salir de pantalla para no gastar datos.
+function iniciarPrevia(contenedor) {
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (sinMovimiento || ahorroDatos() || !('IntersectionObserver' in window)) return
+
+  const observador = new IntersectionObserver(
+    ([entrada]) => {
+      let r = reproductores.get(contenedor)
+      if (r?.conSonido) {
+        observador.disconnect()
+        return
+      }
+      if (!entrada.isIntersecting) {
+        if (r) {
+          r.activo = false
+          r.video.pause()
+        }
+        return
+      }
+      if (!r) {
+        r = crearReproductor(contenedor)
+        r.video.muted = true
+        r.video.loop = true
+      }
+      reproducir(r)
+    },
+    { threshold: 0.25 },
+  )
+  observador.observe(contenedor)
+}
+
+export function prepararVsl() {
+  const empezar = () => {
+    const contenedor = document.querySelector('.vsl[data-estado="portada"]')
+    if (contenedor && !contenedor.querySelector('.vsl__portada').disabled) iniciarPrevia(contenedor)
+  }
+  const despues = () =>
+    window.requestIdleCallback
+      ? window.requestIdleCallback(empezar, { timeout: 1500 })
+      : setTimeout(empezar, 300)
+  if (document.readyState === 'complete') despues()
+  else window.addEventListener('load', despues, { once: true })
 }
