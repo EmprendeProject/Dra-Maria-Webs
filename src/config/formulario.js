@@ -119,11 +119,21 @@ export const paises = [
   ['58', 'Venezuela'],
 ]
 
+// Botón de WhatsApp en la página de gracias, solo para quien califica.
+export const whatsappInscripcion = {
+  // +57 320 5846261: código de país y número, solo dígitos.
+  numero: '573205846261',
+  boton: 'Formalizar mi inscripción',
+  // Mensaje que llega escrito al chat; {nombre} es el nombre que puso en el formulario.
+  mensaje:
+    'Hola, vengo del formulario de la web. Soy {nombre} y mi perfil califica para la Masterclass de Armonización de Glúteos y Facial en México (15 y 16 de enero de 2027). Quiero formalizar mi inscripción y pagar la reserva de mi cupo.',
+}
+
 export const resultados = {
   califica: {
     titulo: 'Tu perfil *califica*',
     texto:
-      'Recibimos tu solicitud. El equipo de la Dra. María Oviedo te escribirá por WhatsApp para confirmar tu cupo. Tu inscripción queda confirmada con el pago de la reserva.',
+      'Recibimos tu solicitud. Escríbenos por WhatsApp para formalizar tu inscripción: tu cupo queda confirmado con el pago de la reserva.',
   },
   revisar: {
     titulo: 'Recibimos tu *solicitud*',

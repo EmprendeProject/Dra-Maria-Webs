@@ -260,6 +260,16 @@
   text-wrap: balance;
 }
 
+.boton--whatsapp {
+  gap: 10px;
+}
+
+.boton--whatsapp svg {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+}
+
 .resultado__volver {
   padding: 10px;
   color: var(--secundario);
