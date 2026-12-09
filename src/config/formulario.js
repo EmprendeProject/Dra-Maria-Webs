@@ -143,6 +143,6 @@ export const resultados = {
   no_califica: {
     titulo: 'Gracias por tu *interés*',
     texto:
-      'Por tus respuestas, esta edición no se ajusta a tu momento actual: es una formación presencial para profesionales de la salud con licencia y experiencia en inyectables. Guardamos tus datos para avisarte de próximas ediciones.',
+      'Por tus respuestas, esta edición no se ajusta a tu momento actual: es una formación presencial para profesionales de la salud con título y licencia. Guardamos tus datos para avisarte de próximas ediciones.',
   },
 }

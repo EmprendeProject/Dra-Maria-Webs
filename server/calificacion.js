@@ -1,15 +1,15 @@
 import { preguntas } from '../src/config/formulario.js'
 
 // Qué respuestas no dejan avanzar ("no") y cuáles debe mirar el equipo ("revisar").
-// Lo que no aparece aquí cuenta como aprobado.
+// Lo que no aparece aquí cuenta como aprobado. Criterios del 9 de diciembre de 2026:
+// no califica quien no es profesional de la salud, no tiene título y licencia,
+// no puede ir ningún día o no tiene dinero (presupuesto o reserva); el resto aprueba.
 const criterios = {
-  profesion: { no: ['no_salud'], revisar: ['odontologo', 'otra_salud'] },
-  licencia: { no: ['sin_licencia'], revisar: ['tramite'] },
-  experiencia: { no: ['ninguna'], revisar: ['menos_1', 'solo_teoria'] },
-  procedimientos: { no: [], revisar: ['ninguno'] },
-  asistencia: { no: ['no_puede'], revisar: ['un_dia'] },
-  inversion: { no: ['sin_presupuesto'], revisar: ['una_jornada', 'financiamiento'] },
-  reserva: { no: ['no_podria'], revisar: ['mas_adelante'] },
+  profesion: { no: ['no_salud'], revisar: [] },
+  licencia: { no: ['sin_licencia'], revisar: [] },
+  asistencia: { no: ['no_puede'], revisar: [] },
+  inversion: { no: ['sin_presupuesto'], revisar: [] },
+  reserva: { no: ['no_podria'], revisar: [] },
 }
 
 export function respuestasValidas(respuestas) {
