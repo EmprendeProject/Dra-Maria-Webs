@@ -4,6 +4,10 @@ const HITOS = [25, 50, 75, 100]
 const reproductores = new WeakMap()
 
 const ahorroDatos = () => Boolean(navigator.connection?.saveData)
+const hayVideo = (contenedor) => {
+  const { movil, escritorio, original } = contenedor.dataset
+  return Boolean(movil || escritorio || original)
+}
 
 // Primero la versión que corresponde a la pantalla; las demás son respaldo si una no carga.
 function elegirFuentes(contenedor) {
@@ -41,7 +45,7 @@ function crearReproductor(contenedor) {
   video.addEventListener('error', () => probarSiguiente(r))
   video.addEventListener('playing', () => {
     if (r.conSonido) cambiarEstado(r, 'reproduciendo')
-    else if (contenedor.dataset.estado === 'portada') cambiarEstado(r, 'previa')
+    else if (!['previa', 'final'].includes(contenedor.dataset.estado)) cambiarEstado(r, 'previa')
   })
   video.addEventListener('pause', () => {
     if (r.conSonido && !video.ended) cambiarEstado(r, 'pausa')
@@ -61,9 +65,12 @@ function crearReproductor(contenedor) {
 
 function reproducir(r) {
   r.activo = true
-  r.video.play().catch(() => {
-    // Sin permiso para sonar (fuera de un gesto en iOS): queda en pausa para tocar de nuevo.
-    if (r.conSonido && r.video.paused && !r.video.error) cambiarEstado(r, 'pausa')
+  r.video.play().catch((error) => {
+    // NotAllowedError: el navegador no deja arrancar (ahorro de batería, o sonido fuera de un toque).
+    // Los demás errores vienen de cambiar de archivo y los resuelve probarSiguiente.
+    if (error?.name !== 'NotAllowedError') return
+    r.activo = false
+    cambiarEstado(r, r.conSonido ? 'pausa' : 'detenido')
   })
 }
 
@@ -74,6 +81,7 @@ function probarSiguiente(r) {
     r.video.remove()
     reproductores.delete(r.contenedor)
     r.contenedor.dataset.estado = 'error'
+    r.capa.setAttribute('aria-label', ETIQUETAS.detenido)
     return
   }
   const { currentTime } = r.video
@@ -85,11 +93,14 @@ function probarSiguiente(r) {
 
 const ETIQUETAS = {
   previa: 'Activar el sonido del video',
+  detenido: 'Reproducir el video',
   reproduciendo: 'Pausar el video',
   pausa: 'Continuar el video',
 }
 
 function cambiarEstado(r, estado) {
+  // Un reproductor descartado (ningún archivo cargó) ya no cambia la pantalla.
+  if (reproductores.get(r.contenedor) !== r) return
   r.contenedor.dataset.estado = estado
   if (ETIQUETAS[estado]) r.capa.setAttribute('aria-label', ETIQUETAS[estado])
   cancelAnimationFrame(r.cuadro)
@@ -142,28 +153,31 @@ function empezarConSonido(r) {
 
 export function alPulsarVsl(target) {
   const contenedor = target.closest('.vsl')
-  if (!contenedor || target.closest('[data-reserva]')) return
-  const enPortada = Boolean(target.closest('.vsl__portada'))
-  const r = reproductores.get(contenedor) ?? (enPortada ? crearReproductor(contenedor) : null)
-  if (!r) return
+  if (!contenedor || target.closest('[data-reserva]') || !hayVideo(contenedor)) return
   const { estado } = contenedor.dataset
+  if (estado === 'final' && !target.closest('.vsl__repetir')) return
+  const r = reproductores.get(contenedor) ?? crearReproductor(contenedor)
 
-  if (enPortada || estado === 'previa' || target.closest('.vsl__repetir')) {
-    empezarConSonido(r)
-  } else if (estado === 'reproduciendo') {
+  if (estado === 'reproduciendo') {
     r.activo = false
     r.video.pause()
   } else if (estado === 'pausa') {
     reproducir(r)
     cambiarEstado(r, 'reproduciendo')
+  } else {
+    empezarConSonido(r)
   }
 }
 
-// Vista previa sin sonido: empieza cuando la página ya cargó y el video está a la vista,
+// Vista previa sin sonido: arranca apenas se abre la página si el video está a la vista,
 // y se detiene al salir de pantalla para no gastar datos.
 function iniciarPrevia(contenedor) {
   const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (sinMovimiento || ahorroDatos() || !('IntersectionObserver' in window)) return
+  if (sinMovimiento || ahorroDatos() || !('IntersectionObserver' in window)) {
+    contenedor.dataset.estado = 'detenido'
+    contenedor.querySelector('.vsl__capa').setAttribute('aria-label', ETIQUETAS.detenido)
+    return
+  }
 
   const observador = new IntersectionObserver(
     ([entrada]) => {
@@ -179,6 +193,7 @@ function iniciarPrevia(contenedor) {
         }
         return
       }
+      if (contenedor.dataset.estado === 'detenido') return
       if (!r) {
         r = crearReproductor(contenedor)
         r.video.muted = true
@@ -192,14 +207,6 @@ function iniciarPrevia(contenedor) {
 }
 
 export function prepararVsl() {
-  const empezar = () => {
-    const contenedor = document.querySelector('.vsl[data-estado="portada"]')
-    if (contenedor && !contenedor.querySelector('.vsl__portada').disabled) iniciarPrevia(contenedor)
-  }
-  const despues = () =>
-    window.requestIdleCallback
-      ? window.requestIdleCallback(empezar, { timeout: 1500 })
-      : setTimeout(empezar, 300)
-  if (document.readyState === 'complete') despues()
-  else window.addEventListener('load', despues, { once: true })
+  const contenedor = document.querySelector('.vsl[data-estado="portada"]')
+  if (contenedor && hayVideo(contenedor)) iniciarPrevia(contenedor)
 }

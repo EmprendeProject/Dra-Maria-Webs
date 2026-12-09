@@ -1,3 +1,5 @@
+import * as campos from './camposPancake.js'
+
 const ETIQUETAS = {
   califica: 'CALIFICA',
   revisar: 'POR REVISAR',
@@ -27,7 +29,23 @@ async function guardar(registro) {
   return cuerpo.data
 }
 
-export async function crearLead({ contacto, lineas, resultado, motivos, utm, origen }) {
+// Cada respuesta va a su campo del Lead (server/camposPancake.js).
+export function camposDelLead({ respuestas, resultado, motivos, contacto }) {
+  const valores = {
+    [campos.calificacion.campo]: campos.calificacion.opciones[resultado],
+    [campos.motivo]: motivos.join(', '),
+    [campos.ciudad]: contacto.ciudad,
+  }
+  for (const [pregunta, { campo, varias, opciones }] of Object.entries(campos.preguntas)) {
+    const ids = [respuestas[pregunta]].flat().map((valor) => opciones[valor]).filter(Boolean)
+    if (ids.length) valores[campo] = varias ? ids : ids[0]
+  }
+  return valores
+}
+
+const iguales = (a, b) => JSON.stringify([a ?? ''].flat()) === JSON.stringify([b ?? ''].flat())
+
+export async function crearLead({ contacto, respuestas, lineas, resultado, motivos, utm, origen }) {
   const nota = [
     `${ETIQUETAS[resultado]} · Masterclass México 2027 (formulario web)`,
     ...(motivos.length ? [`Motivo: ${motivos.join(', ')}`] : []),
@@ -38,6 +56,7 @@ export async function crearLead({ contacto, lineas, resultado, motivos, utm, ori
     `Correo: ${contacto.email}`,
     `Ciudad y país: ${contacto.ciudad}`,
   ].join('\n')
+  const respuestasLead = camposDelLead({ respuestas, resultado, motivos, contacto })
 
   const lead = await guardar({
     name: contacto.nombre,
@@ -48,11 +67,20 @@ export async function crearLead({ contacto, lineas, resultado, motivos, utm, ori
     note: nota,
     link: origen,
     ...utm,
+    ...respuestasLead,
   })
 
-  // Si el teléfono ya existía, Pancake fusiona los datos pero conserva la nota
-  // anterior: se actualiza para sumar las respuestas sin borrar lo que había.
-  if (lead.note !== nota) {
-    await guardar({ id: lead.id, note: [nota, lead.note].filter(Boolean).join('\n\n——————\n\n') })
+  // Si el teléfono o el correo ya existían, Pancake fusiona con el lead anterior y conserva
+  // sus datos viejos: se actualiza para dejar las respuestas nuevas y sumar la nota.
+  const pendientes = Object.fromEntries(
+    Object.entries(respuestasLead).filter(([campo, valor]) => !iguales(lead[campo], valor)),
+  )
+  if (lead.note !== nota || Object.keys(pendientes).length) {
+    await guardar({
+      id: lead.id,
+      ...respuestasLead,
+      note: lead.note === nota ? nota : [nota, lead.note].filter(Boolean).join('\n\n——————\n\n'),
+    })
   }
+  return lead.id
 }

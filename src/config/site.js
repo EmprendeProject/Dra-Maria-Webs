@@ -12,7 +12,8 @@ export const pendientes = {
   quienPuedeAsistir: '',
 }
 
-// Destino único de todos los botones de reserva: el formulario, si hay uno; si no, WhatsApp.
+// Destino de los botones de los tickets: el formulario, si hay uno; si no, WhatsApp.
+// El botón de debajo del video y el del final del video bajan a los tickets.
 export const destino = {
   // Código de país y número, solo dígitos: '5215512345678'.
   whatsapp: '',
@@ -61,9 +62,11 @@ export const vsl = {
   // Segundo en que la doctora dice "toca el botón de aquí abajo": el botón se ilumina.
   resaltarBotonEn: 134.5,
   aviso: { titulo: 'Tu video ya comenzó', accion: 'Toca para escuchar' },
+  // Si el navegador no deja que arranque solo (ahorro de batería o de datos).
+  inicio: 'Toca para ver el video',
   pausa: 'Continuar viendo',
+  // El botón final baja a los tickets, como el de debajo del video.
   final: { boton: 'Reserva tu cupo', repetir: 'Ver de nuevo' },
-  texto: 'Dra. María Oviedo · 2 min',
   textoSinVideo: 'Video próximamente',
 }
 

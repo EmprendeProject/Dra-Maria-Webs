@@ -1,11 +1,13 @@
-import { vslPortada } from '../assets/imagenes'
+import { vslCuadro, vslPortada } from '../assets/imagenes'
 import { vsl } from '../config/site'
 import { ReserveButton } from './ReserveButton'
 
-const [[avifMovil], [avif]] = vslPortada.avif
-const [[webpMovil], [webp]] = vslPortada.webp
-const ESCRITORIO = '(min-width: 700px)'
 const hayVideo = Boolean(vsl.video.movil || vsl.video.escritorio || vsl.video.original)
+// Con video, la imagen es su primer cuadro: se ve como el video mientras empieza a cargar.
+const imagen = hayVideo ? vslCuadro : vslPortada
+const [[avifMovil], [avif]] = imagen.avif
+const [[webpMovil], [webp]] = imagen.webp
+const ESCRITORIO = '(min-width: 700px)'
 
 const iconoPlay = (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -15,6 +17,7 @@ const iconoPlay = (
 
 // Todo llega pintado en el HTML y lib/vsl.js cambia data-estado:
 // portada → previa (sin sonido) → reproduciendo ⇄ pausa → final.
+// "detenido": el navegador no deja arrancar solo (ahorro de batería o de datos).
 export function VslPlayer() {
   return (
     <div
@@ -26,27 +29,16 @@ export function VslPlayer() {
       data-aceleracion={vsl.aceleracionBarra}
       data-resaltar-en={vsl.resaltarBotonEn || undefined}
     >
-      <button
-        type="button"
-        className="vsl__portada"
-        disabled={!hayVideo}
-        aria-label={hayVideo ? 'Reproducir el video de la Dra. María Oviedo' : vsl.textoSinVideo}
-      >
-        <picture>
-          <source media={ESCRITORIO} type="image/avif" srcSet={avif} />
-          <source media={ESCRITORIO} srcSet={webp} />
-          <source type="image/avif" srcSet={avifMovil} />
-          <img src={webpMovil} width="768" height="432" alt="" fetchPriority="high" />
-        </picture>
-        <span className="vsl__play" aria-hidden="true">
-          {iconoPlay}
-        </span>
-        <span className="vsl__texto">{hayVideo ? vsl.texto : vsl.textoSinVideo}</span>
-      </button>
+      <picture className="vsl__portada">
+        <source media={ESCRITORIO} type="image/avif" srcSet={avif} />
+        <source media={ESCRITORIO} srcSet={webp} />
+        <source type="image/avif" srcSet={avifMovil} />
+        <img src={webpMovil} width="768" height="432" alt="" fetchPriority="high" />
+      </picture>
 
-      {hayVideo && (
+      {hayVideo ? (
         <>
-          <button type="button" className="vsl__capa" aria-label={vsl.aviso.accion}>
+          <button type="button" className="vsl__capa" aria-label="Activar el sonido del video">
             <span className="vsl__aviso" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor" />
@@ -55,6 +47,10 @@ export function VslPlayer() {
               <span className="vsl__aviso-titulo">{vsl.aviso.titulo}</span>
               <span className="vsl__aviso-accion">{vsl.aviso.accion}</span>
             </span>
+            <span className="vsl__inicio" aria-hidden="true">
+              <span className="vsl__circulo">{iconoPlay}</span>
+              {vsl.inicio}
+            </span>
             <span className="vsl__pausa" aria-hidden="true">
               <span className="vsl__circulo">{iconoPlay}</span>
               {vsl.pausa}
@@ -62,7 +58,9 @@ export function VslPlayer() {
           </button>
 
           <div className="vsl__final">
-            <ReserveButton ubicacion="vsl-final">{vsl.final.boton}</ReserveButton>
+            <ReserveButton ubicacion="vsl-final" haciaTickets>
+              {vsl.final.boton}
+            </ReserveButton>
             <button type="button" className="vsl__repetir">
               {vsl.final.repetir}
             </button>
@@ -72,6 +70,8 @@ export function VslPlayer() {
             <span />
           </div>
         </>
+      ) : (
+        <p className="vsl__texto">{vsl.textoSinVideo}</p>
       )}
     </div>
   )

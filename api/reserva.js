@@ -75,6 +75,7 @@ export default async function manejador(req, res) {
   try {
     await crearLead({
       contacto,
+      respuestas: datos.respuestas,
       lineas: resumir(datos.respuestas),
       resultado,
       motivos,

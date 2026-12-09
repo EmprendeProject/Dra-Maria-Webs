@@ -13,7 +13,9 @@ export function Hero() {
           <Texto>{hero.titulo}</Texto>
         </h1>
         <VslPlayer />
-        <ReserveButton ubicacion="hero">{hero.boton}</ReserveButton>
+        <ReserveButton ubicacion="hero" haciaTickets>
+          {hero.boton}
+        </ReserveButton>
         <p className="hero__subtitulo">{hero.subtitulo}</p>
       </div>
       <Cinta textos={hero.cinta} />

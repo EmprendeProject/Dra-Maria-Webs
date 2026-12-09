@@ -1,12 +1,14 @@
 import { destinoExterno, enlaceReserva } from '../lib/reserva'
 
-export function ReserveButton({ children, ubicacion, alternativa, variante = 'lleno' }) {
+// haciaTickets: baja a la sección de tickets (#inversion) en vez de ir al formulario.
+export function ReserveButton({ children, ubicacion, alternativa, haciaTickets, variante = 'lleno' }) {
+  const externo = destinoExterno && !haciaTickets
   return (
     <a
       className={`boton boton--${variante}`}
-      href={enlaceReserva(alternativa)}
+      href={haciaTickets ? '#inversion' : enlaceReserva(alternativa)}
       data-reserva={ubicacion}
-      {...(destinoExterno ? { target: '_blank', rel: 'noreferrer' } : {})}
+      {...(externo ? { target: '_blank', rel: 'noreferrer' } : {})}
     >
       {children}
     </a>

@@ -3,6 +3,10 @@ import vslPortada768Avif from './img/vsl-portada-768.avif'
 import vslPortada768Webp from './img/vsl-portada-768.webp'
 import vslPortada1280Avif from './img/vsl-portada-1280.avif'
 import vslPortada1280Webp from './img/vsl-portada-1280.webp'
+import vslCuadro768Avif from './img/vsl-cuadro-768.avif'
+import vslCuadro768Webp from './img/vsl-cuadro-768.webp'
+import vslCuadro1280Avif from './img/vsl-cuadro-1280.avif'
+import vslCuadro1280Webp from './img/vsl-cuadro-1280.webp'
 import dra620Avif from './img/dra-620.avif'
 import dra620Webp from './img/dra-620.webp'
 import dra1102Avif from './img/dra-1102.avif'
@@ -31,6 +35,15 @@ export const vslPortada = {
   alto: 720,
   avif: [[vslPortada768Avif, 768], [vslPortada1280Avif, 1280]],
   webp: [[vslPortada768Webp, 768], [vslPortada1280Webp, 1280]],
+}
+
+// Primer cuadro del VSL (IMG_3086.MP4): se ve mientras el video empieza a cargar.
+// Si se cambia el video, hay que sacar de nuevo este cuadro.
+export const vslCuadro = {
+  ancho: 1280,
+  alto: 720,
+  avif: [[vslCuadro768Avif, 768], [vslCuadro1280Avif, 1280]],
+  webp: [[vslCuadro768Webp, 768], [vslCuadro1280Webp, 1280]],
 }
 
 export const dra = {
