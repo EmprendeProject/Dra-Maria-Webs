@@ -81,7 +81,8 @@ export function Reserva() {
     })
     const cuerpo = await respuesta.json().catch(() => ({}))
     if (cuerpo.errores) return cuerpo.errores
-    if (!respuesta.ok || !resultados[cuerpo.resultado]) throw new Error(cuerpo.error)
+    // El servidor respondió pero no pudo guardar (por ejemplo, el CRM no contestó).
+    if (!respuesta.ok || !resultados[cuerpo.resultado]) throw new Error('servidor')
     const [evento, opciones] = EVENTOS[cuerpo.resultado]
     registrar(evento, {}, opciones)
     setResultado(cuerpo.resultado)

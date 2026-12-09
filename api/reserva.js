@@ -67,7 +67,7 @@ export default async function manejador(req, res) {
     return responder(res, 400, { error: 'Faltan respuestas por completar' })
   }
 
-  const { resultado, motivos } = calificar(datos.respuestas)
+  const { resultado, motivo } = calificar(datos.respuestas)
   const utm = Object.fromEntries(
     UTM.map((clave) => [clave, limpiar(datos.utm?.[clave], 200)]).filter(([, valor]) => valor),
   )
@@ -78,7 +78,7 @@ export default async function manejador(req, res) {
       respuestas: datos.respuestas,
       lineas: resumir(datos.respuestas),
       resultado,
-      motivos,
+      motivo,
       utm,
       origen: limpiar(datos.origen, 200),
     })

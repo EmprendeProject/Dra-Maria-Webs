@@ -30,10 +30,10 @@ async function guardar(registro) {
 }
 
 // Cada respuesta va a su campo del Lead (server/camposPancake.js).
-export function camposDelLead({ respuestas, resultado, motivos, contacto }) {
+export function camposDelLead({ respuestas, resultado, motivo, contacto }) {
   const valores = {
     [campos.calificacion.campo]: campos.calificacion.opciones[resultado],
-    [campos.motivo]: motivos.join(', '),
+    [campos.motivo]: motivo,
     [campos.ciudad]: contacto.ciudad,
   }
   for (const [pregunta, { campo, varias, opciones }] of Object.entries(campos.preguntas)) {
@@ -45,10 +45,10 @@ export function camposDelLead({ respuestas, resultado, motivos, contacto }) {
 
 const iguales = (a, b) => JSON.stringify([a ?? ''].flat()) === JSON.stringify([b ?? ''].flat())
 
-export async function crearLead({ contacto, respuestas, lineas, resultado, motivos, utm, origen }) {
+export async function crearLead({ contacto, respuestas, lineas, resultado, motivo, utm, origen }) {
   const nota = [
     `${ETIQUETAS[resultado]} · Masterclass México 2027 (formulario web)`,
-    ...(motivos.length ? [`Motivo: ${motivos.join(', ')}`] : []),
+    `Motivo: ${motivo}`,
     '',
     ...lineas,
     '',
@@ -56,7 +56,7 @@ export async function crearLead({ contacto, respuestas, lineas, resultado, motiv
     `Correo: ${contacto.email}`,
     `Ciudad y país: ${contacto.ciudad}`,
   ].join('\n')
-  const respuestasLead = camposDelLead({ respuestas, resultado, motivos, contacto })
+  const respuestasLead = camposDelLead({ respuestas, resultado, motivo, contacto })
 
   const lead = await guardar({
     name: contacto.nombre,

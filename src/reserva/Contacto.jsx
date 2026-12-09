@@ -61,8 +61,8 @@ export function Contacto({ datos, alCambiar, alEnviar }) {
         setErrores(fallos)
         setEstado('listo')
       }
-    } catch {
-      setEstado('error')
+    } catch (error) {
+      setEstado(error?.message === 'servidor' ? 'error-servidor' : 'error')
     }
   }
 
@@ -121,6 +121,8 @@ export function Contacto({ datos, alCambiar, alEnviar }) {
       </button>
       <p className="pregunta__fallo" role="alert">
         {estado === 'error' && 'No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.'}
+        {estado === 'error-servidor' &&
+          'No pudimos registrar tu solicitud en este momento. Inténtalo de nuevo en unos minutos.'}
       </p>
     </form>
   )
