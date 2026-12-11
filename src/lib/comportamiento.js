@@ -10,7 +10,7 @@ function alPulsar({ target }) {
     registrar('ClicReserva', { ubicacion: reserva.dataset.reserva }, { propio: true })
     if (reserva.hostname !== 'wa.me') reserva.href = conUtm(reserva.href)
   }
-  if (target.closest('[data-whatsapp]')) registrar('ClicWhatsApp', {}, { propio: true })
+  if (target.closest('[data-whatsapp]')) registrar('Contact', { origen: 'landing' })
   if (target.closest('.vsl')) alPulsarVsl(target)
 }
 

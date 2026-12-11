@@ -1,8 +1,9 @@
 import { calificar, respuestasValidas, resumir } from '../server/calificacion.js'
+import { enviarConversiones } from '../server/meta.js'
 import { crearLead } from '../server/pancake.js'
 
 const TAMANO_MAXIMO = 10_000
-const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'ad_id']
 
 function responder(res, estado, cuerpo) {
   res.statusCode = estado
@@ -86,5 +87,11 @@ export default async function manejador(req, res) {
     console.error('[reserva]', error.message)
     return responder(res, 502, { error: 'No pudimos registrar tu solicitud' })
   }
+  await enviarConversiones(req, {
+    id: limpiar(datos.evento, 64).replace(/[^\w-]/g, ''),
+    contacto,
+    resultado,
+    fbclid: limpiar(datos.utm?.fbclid, 300),
+  })
   return responder(res, 200, { resultado })
 }

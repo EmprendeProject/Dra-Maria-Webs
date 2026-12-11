@@ -42,7 +42,7 @@ export default defineConfig(({ command, mode }) => ({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
-  plugins: [react(), barraFinal(), apiLocal(loadEnv(mode, process.cwd(), 'PANCAKE_')), prerenderizar(aliasPreact)],
+  plugins: [react(), barraFinal(), apiLocal(loadEnv(mode, process.cwd(), ['PANCAKE_', 'META_'])), prerenderizar(aliasPreact)],
   resolve: { alias: command === 'build' ? aliasPreact : {} },
   build: {
     rolldownOptions: {

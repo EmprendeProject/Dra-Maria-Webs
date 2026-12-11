@@ -1,6 +1,8 @@
 import { registrar, registrarContenidoVisto } from './medicion'
 
 const HITOS = [25, 50, 75, 100]
+// Segundos de vista previa silenciada (con el video en pantalla) para contarla como vista.
+const SEGUNDOS_PREVIA = 3
 const reproductores = new WeakMap()
 
 const ahorroDatos = () => Boolean(navigator.connection?.saveData)
@@ -33,6 +35,7 @@ function crearReproductor(contenedor) {
     conSonido: false,
     activo: false,
     hitos: new Set(HITOS),
+    previaContada: false,
     resaltado: false,
     curva: Number(contenedor.dataset.aceleracion) || 1,
     resaltarEn: Number(contenedor.dataset.resaltarEn) || 0,
@@ -121,10 +124,18 @@ function animarBarra(r) {
   r.cuadro = requestAnimationFrame(() => animarBarra(r))
 }
 
-// Solo cuenta lo que se ve con sonido; la vista previa silenciada no suma.
+// La vista previa silenciada cuenta una sola vez (VSLVistaPrevia);
+// los porcentajes (VSL25…VSL100) solo cuentan lo que se ve con sonido, desde el inicio.
 function medirAvance(r) {
   const { video } = r
-  if (!r.conSonido || !video.duration) return
+  if (!r.conSonido) {
+    if (!r.previaContada && video.currentTime >= SEGUNDOS_PREVIA) {
+      r.previaContada = true
+      registrar('VSLVistaPrevia', {}, { propio: true })
+    }
+    return
+  }
+  if (!video.duration) return
   if (!r.resaltado && r.resaltarEn && video.currentTime >= r.resaltarEn) {
     r.resaltado = true
     const boton = r.contenedor.nextElementSibling
@@ -134,7 +145,7 @@ function medirAvance(r) {
   for (const hito of r.hitos) {
     if (porcentaje < hito) continue
     r.hitos.delete(hito)
-    registrar('VSLProgreso', { porcentaje: hito }, { propio: true })
+    registrar(`VSL${hito}`, {}, { propio: true })
     if (hito === 50) registrarContenidoVisto('vsl')
   }
 }
@@ -148,7 +159,7 @@ function empezarConSonido(r) {
   r.video.currentTime = 0
   reproducir(r)
   cambiarEstado(r, 'reproduciendo')
-  if (primeraVez) registrar('VSLSonido', {}, { propio: true })
+  if (primeraVez) registrar('VSLReproducido', {}, { propio: true })
 }
 
 export function alPulsarVsl(target) {
